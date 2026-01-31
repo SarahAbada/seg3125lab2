@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fresh Valley Grocery Store</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>🛒 Fresh Valley Grocery Store</h1>
+        <nav class="main-nav">
+            <button class="nav-btn" onclick="showZone('home')">Home</button>
+            <button class="nav-btn" onclick="showZone('preferences')">My Preferences</button>
+            <button class="nav-btn" onclick="showZone('shop')">Shop Products</button>
+            <button class="nav-btn" onclick="showZone('cart')">Cart</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Zone -->
+        <section id="home" class="zone">
+            <h2>Welcome to Fresh Valley</h2>
+            <p>Your trusted source for fresh and quality groceries. Browse our selection and enjoy the best products in your area.</p>
+            <div class="info-container">
+                <div class="info-box">
+                    <h3>🥕 Fresh Produce</h3>
+                    <p>Locally sourced vegetables and fruits</p>
+                </div>
+                <div class="info-box">
+                    <h3>🌱 Organic Options</h3>
+                    <p>Certified organic products available</p>
+                </div>
+                <div class="info-box">
+                    <h3>🏷️ Best Prices</h3>
+                    <p>Competitive pricing on all items</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preferences Zone -->
+        <section id="preferences" class="zone" style="display: none;">
+            <h2>Your Preferences</h2>
+            <form class="preferences-form">
+                <div class="form-group">
+                    <h3>Dietary Requirements</h3>
+                    <label>
+                        <input type="checkbox" id="vegetarian" onchange="updatePreferences()">
+                        Vegetarian
+                    </label>
+                    <label>
+                        <input type="checkbox" id="glutenFree" onchange="updatePreferences()">
+                        Allergic to Gluten
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <h3>Product Preference</h3>
+                    <label>
+                        <input type="radio" name="organic" value="any" checked onchange="updatePreferences()">
+                        Any (Organic or Non-Organic)
+                    </label>
+                    <label>
+                        <input type="radio" name="organic" value="organic" onchange="updatePreferences()">
+                        Organic Only
+                    </label>
+                    <label>
+                        <input type="radio" name="organic" value="non-organic" onchange="updatePreferences()">
+                        Non-Organic Only
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <h3>Additional Requirements</h3>
+                    <label>
+                        <input type="checkbox" id="diabetic" onchange="updatePreferences()">
+                        Diabetic (Low Sugar)
+                    </label>
+                    <label>
+                        <input type="checkbox" id="lactoseFree" onchange="updatePreferences()">
+                        Lactose Intolerant
+                    </label>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="savePreferences()">Save Preferences</button>
+            </form>
+            <p id="preferencesStatus" class="success-message"></p>
+        </section>
+
+        <!-- Shop Zone -->
+        <section id="shop" class="zone" style="display: none;">
+            <h2>Our Products</h2>
+            <div class="filter-options">
+                <label>Sort by:
+                    <select onchange="updateShop()">
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name">Name: A to Z</option>
+                    </select>
+                </label>
+            </div>
+            <div id="products-container" class="products-grid">
+            </div>
+        </section>
+
+        <!-- Cart Zone -->
+        <section id="cart" class="zone" style="display: none;">
+            <h2>Shopping Cart</h2>
+            <div id="cart-container">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items">
+                    </tbody>
+                </table>
+                <div class="cart-summary">
+                    <h3>Subtotal: $<span id="subtotal">0.00</span></h3>
+                    <h3>Tax (13%): $<span id="tax">0.00</span></h3>
+                    <h2>Total: $<span id="total">0.00</span></h2>
+                </div>
+                <button class="btn-primary" onclick="checkout()">Checkout</button>
+                <button class="btn-secondary" onclick="clearCart()">Clear Cart</button>
+            </div>
+            <p id="emptyCartMessage" class="info-message">Your cart is empty. Start shopping!</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Website designed by Sarah Abada, Whitney Nsegbe and Derik Thiessen</p>
+    </footer>
+
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
